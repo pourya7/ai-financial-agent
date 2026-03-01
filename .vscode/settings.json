@@ -1,0 +1,9 @@
+{
+// Tell VS Code to look for the venv specifically in the apps/api folder
+  "python.defaultInterpreterPath": "${workspaceFolder}/apps/api/.venv/bin/python",
+  // Tell Pylance to look at the api root for imports, not the monorepo root
+  "python.analysis.extraPaths": [
+    "apps/api/src"
+  ],
+  "python-envs.pythonProjects": []
+}

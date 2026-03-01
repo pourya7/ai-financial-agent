@@ -1,0 +1,47 @@
+services:
+  # 1. Vector DB: Postgres with pgvector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: local_rag_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: vector_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d vector_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Graph DB: Neo4j Community
+  neo4j:
+    image: neo4j:5.18.0
+    container_name: local_rag_neo4j
+    environment:
+      NEO4J_AUTH: neo4j/password
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+    ports:
+      - "7474:7474" # HTTP Browser
+      - "7687:7687" # Bolt Protocol
+    volumes:
+      - neo4j_data:/data
+
+  # 3. Observability: Arize Phoenix
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: local_rag_phoenix
+    ports:
+      - "6006:6006"  # Phoenix UI
+      - "4317:4317"  # OTLP gRPC
+      - "4318:4318"  # OTLP HTTP
+    environment:
+      - PHOENIX_COLLECTOR_OTLP_ENABLED=true
+
+volumes:
+  postgres_data:
+  neo4j_data:
