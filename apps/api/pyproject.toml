@@ -1,0 +1,28 @@
+[project]
+name = "api"
+version = "1.0.0"
+description = "Autonomous Financial Analyst - FastAPI Backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.31.0",
+    "beautifulsoup4>=4.12.0",
+    "fastapi>=0.128.8",
+    "httpx>=0.28.0",
+    "markitdown>=0.1.0",
+    "neo4j>=6.1.0",
+    "openai>=2.20.0",
+    "pgvector>=0.4.2",
+    "pydantic-ai[vercel]>=1.58.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.2.1",
+    "sec-edgar-downloader>=5.0.0",
+    "uvicorn>=0.40.0",
+    "yfinance>=0.2.50",
+    "opentelemetry-api>=1.29.0",
+    "opentelemetry-sdk>=1.29.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.29.0",
+    "openinference-instrumentation-openai>=0.1.41",
+    "openinference-instrumentation-pydantic-ai>=0.1.11",
+    "arize-phoenix-otel>=0.14.0",
+]
